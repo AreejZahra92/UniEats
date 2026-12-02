@@ -3,7 +3,8 @@ import FoodImage from './FoodImage';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 
-export const money = (n) => `Rs. ${Number(n || 0).toLocaleString('en-PK')}`;
+import { money } from '../utils/format';
+export { money };
 
 export default function FoodCard({ food }) {
   const { user, isStudent } = useAuth();

@@ -58,6 +58,8 @@ const foodQuery = z.object({
   limit: z.coerce.number().int().min(1).max(100).optional(),
 });
 
+const removeImage = z.object({ publicId: z.string().trim().min(8).max(200) });
+
 // ---------- cart ----------
 const cartAdd = z.object({ foodItemId: objectId, quantity: z.number().int().min(1).max(20).default(1) });
 const cartQty = z.object({ quantity: z.number().int().min(1, 'Quantity must be at least 1.').max(20, 'Maximum quantity is 20.') });
@@ -76,6 +78,7 @@ const createOrder = z
 const orderStatus = z.object({ status: z.enum(ORDER_STATUSES), note: z.string().trim().max(200).optional() });
 const orderQuery = z.object({
   status: z.enum(ORDER_STATUSES).optional(),
+  active: bool.optional(), // true = only orders still in progress (not Completed/Cancelled)
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be YYYY-MM-DD.').optional(),
   search: z.string().trim().max(60).optional(),
   page: z.coerce.number().int().min(1).optional(),
@@ -111,7 +114,7 @@ const settingsUpdate = z
 
 module.exports = {
   register, login, updateProfile, changePassword,
-  categoryBody, categoryUpdate, foodBody, foodUpdate, availability, foodQuery,
+  removeImage, categoryBody, categoryUpdate, foodBody, foodUpdate, availability, foodQuery,
   cartAdd, cartQty, createOrder, orderStatus, orderQuery,
   createStaff, adminUpdateUser, resetPassword, userQuery, settingsUpdate,
 };

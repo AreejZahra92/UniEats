@@ -46,6 +46,7 @@ router.patch('/foods/:id', ...staffOnly, validateObjectId('id'), validate(v.food
 router.patch('/foods/:id/availability', ...staffOnly, validateObjectId('id'), validate(v.availability), food.setAvailability);
 router.delete('/foods/:id', ...staffOnly, validateObjectId('id'), food.remove);
 router.post('/uploads/food-image', ...staffOnly, upload, uploads.foodImage);
+router.delete('/uploads/food-image', ...staffOnly, validate(v.removeImage), uploads.removeImage);
 
 // ---- Cart (students only) ----
 router.get('/cart', ...studentOnly, cart.get);

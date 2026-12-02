@@ -1,7 +1,13 @@
 # UniEats — Sukkur IBA University Cafeteria Ordering System
 
 Single-cafeteria food ordering platform (React + Vite frontend, Node/Express API, MongoDB Atlas).
-**Status:** Phase 3 complete — backend API + student-facing frontend (home, auth, menu, food detail, cart, profile). Checkout and order tracking (Phase 4), staff dashboard (Phase 5) and admin dashboard (Phase 6) are next.
+**Status:** Phases 1–6 complete. Student site (menu, cart, checkout with pickup slots, order tracking), staff dashboard (live orders, menu management, photo upload) and admin dashboard (stats, users, categories, cafeteria settings) all work. Still to do: UI redesign, deployment guide and database export (Phases 7–8).
+
+## Features
+
+- **Students:** register (any valid email + Student ID), browse/search the menu, cart saved in the database, checkout with ASAP or a time slot, cash on pickup, order history, live status tracking (auto-refreshes), cancel while Pending.
+- **Staff:** live order board (auto-refresh every 10 s, new-order alert, tab-title counter), Accept → Preparing → Ready → Completed (cash received), reject/cancel with a reason, order history with date/status/number filters, full menu management with Cloudinary photo upload and an availability switch.
+- **Admin:** everything staff can do, plus statistics, student/staff accounts (create staff, suspend, reset password, delete), categories, and cafeteria settings (opening hours, open days, slot length, capacity per slot, pause ordering).
 
 > Sample menu items and prices created by the seed script are placeholders, not the real cafeteria menu.
 
@@ -30,7 +36,15 @@ npm run dev                 # http://localhost:5173
 
 The backend must be running, and `CLIENT_URL` in `backend/.env` must be `http://localhost:5173`.
 
-## Run the automated end-to-end test (94 checks)
+## Image uploads (Cloudinary)
+
+Create a free Cloudinary account and put `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` in `backend/.env` (on Render: Environment tab). Staff then upload photos from Menu → Add/Edit item. Images live on Cloudinary, so they survive deployments and restarts. Replaced, removed or abandoned photos are deleted from Cloudinary automatically.
+
+## Automated tests
+
+`npm run upload-test` (in `backend`) checks the whole upload pipeline using a fake Cloudinary client, so it needs no keys.
+
+## Run the automated end-to-end test (95 checks)
 
 Use a throw-away database, never production:
 

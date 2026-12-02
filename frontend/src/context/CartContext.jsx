@@ -14,6 +14,7 @@ export function CartProvider({ children }) {
   const [cart, setCart] = useState(EMPTY);
   const [loading, setLoading] = useState(false);
   const [busyId, setBusyId] = useState(null); // food id currently being changed
+  const [loadedFor, setLoadedFor] = useState(null); // id of the user whose cart has been fetched at least once
 
   const refresh = useCallback(async () => {
     if (!isStudent) return setCart(EMPTY);
@@ -24,8 +25,9 @@ export function CartProvider({ children }) {
       /* navbar badge simply stays at its last value */
     } finally {
       setLoading(false);
+      setLoadedFor(user?._id || null);
     }
-  }, [isStudent]);
+  }, [isStudent, user?._id]);
 
   // Cart lives in MongoDB: reload it whenever the logged-in student changes.
   useEffect(() => { refresh(); }, [refresh, user?._id]);
@@ -45,8 +47,11 @@ export function CartProvider({ children }) {
     }
   };
 
+  // false until the first fetch finished, so pages never show a fake "empty cart" while loading
+  const ready = !isStudent || loadedFor === user?._id;
+
   const value = {
-    cart, loading, busyId, refresh,
+    cart, loading, ready, busyId, refresh,
     add: (food, qty = 1) => run(food._id, () => cartService.add(food._id, qty), `${food.name} added to cart`),
     setQty: (id, qty) => run(id, () => cartService.setQty(id, qty)),
     remove: (id) => run(id, () => cartService.remove(id), 'Item removed'),

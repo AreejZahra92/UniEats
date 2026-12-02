@@ -9,7 +9,8 @@
     "dev": "node --watch server.js",
     "seed": "node scripts/seed.js",
     "create-admin": "node scripts/createAdmin.js",
-    "smoke-test": "node scripts/smokeTest.js"
+    "smoke-test": "node scripts/smokeTest.js",
+    "upload-test": "node scripts/uploadTest.js"
   },
   "engines": {
     "node": ">=18"

@@ -28,6 +28,7 @@ export default function Navbar() {
         <nav className={`nav-links ${open ? 'open' : ''}`} aria-label="Main">
           <NavLink to="/" end className="navlink" onClick={close}>Home</NavLink>
           <NavLink to="/menu" className="navlink" onClick={close}>Menu</NavLink>
+          {isStudent && <NavLink to="/orders" className="navlink" onClick={close}>My Orders</NavLink>}
           {user && !isStudent && <NavLink to={homePathFor(user.role)} className="navlink" onClick={close}>Dashboard</NavLink>}
         </nav>
         <div className="nav-actions">

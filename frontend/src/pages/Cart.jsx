@@ -1,13 +1,14 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import FoodImage from '../components/FoodImage';
 import { money } from '../components/FoodCard';
 import { Loading, EmptyState } from '../components/States';
 import { useCart } from '../context/CartContext';
 
 export default function Cart() {
-  const { cart, loading, busyId, setQty, remove, clear } = useCart();
+  const { cart, ready, busyId, setQty, remove, clear } = useCart();
+  const navigate = useNavigate();
 
-  if (loading && cart.items.length === 0) return <div className="page"><Loading label="Loading your cart…" /></div>;
+  if (!ready) return <div className="page"><Loading label="Loading your cart…" /></div>;
 
   return (
     <div className="page">
@@ -46,9 +47,9 @@ export default function Cart() {
               <h3>Order summary</h3>
               <div className="sum-row"><span>Items ({cart.itemCount})</span><span>{money(cart.subtotal)}</span></div>
               <div className="sum-row total"><span>Total</span><span>{money(cart.total)}</span></div>
-              <p className="meta">Payment: cash on pickup. Prices are confirmed by the cafeteria when you place the order.</p>
-              <button className="btn btn-block btn-lg" disabled title="Checkout is added in the next build step">Checkout</button>
-              <p className="meta" style={{ textAlign: 'center', marginTop: 10 }}>Checkout (pickup time and order placement) is the next phase.</p>
+              <p className="meta">Payment: cash on pickup. The final price is confirmed from the menu when you place the order.</p>
+              <button className="btn btn-block btn-lg" disabled={cart.hasUnavailable} onClick={() => navigate('/checkout')}>Checkout</button>
+              {cart.hasUnavailable && <p className="meta" style={{ textAlign: 'center', marginTop: 10 }}>Remove unavailable items to continue.</p>}
             </aside>
           </div>
         )}

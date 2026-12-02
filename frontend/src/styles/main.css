@@ -262,3 +262,45 @@ img { max-width: 100%; display: block; }
   .detail .food-media { aspect-ratio: 4/3; width: 100%; min-height: 0; }
   .toast-stack { left: 16px; right: 16px; }
 }
+
+/* ----- checkout & orders ----- */
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 10px; max-height: 330px; overflow-y: auto; padding: 2px; }
+.slot { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; text-align: left; transition: border-color .12s, background .12s; }
+.slot strong { font-size: .9rem; white-space: nowrap; }
+.slot span { font-size: .78rem; color: var(--muted); }
+.slot:hover:not(:disabled) { border-color: var(--terracotta); }
+.slot.on { border-color: var(--red); background: #fdf0ec; box-shadow: 0 0 0 1px var(--red) inset; }
+.slot:disabled { opacity: .45; cursor: not-allowed; background: var(--cream-2); }
+.slot.asap { width: 100%; max-width: 420px; flex-direction: row; align-items: center; justify-content: space-between; }
+.pay-option { display: flex; gap: 14px; align-items: center; padding: 14px; border: 1.5px solid var(--red); border-radius: 12px; background: #fdf0ec; }
+.pay-option > span { font-size: 1.6rem; }
+.mini-lines { display: grid; gap: 10px; margin: 10px 0; }
+.mini-line { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; font-size: .92rem; }
+.mini-line .thumb { width: 44px; height: 44px; border-radius: 10px; overflow: hidden; background: var(--cream-2); }
+.mini-line .thumb .ph { font-size: 1.2rem; }
+.status-badge { display: inline-flex; padding: 5px 12px; border-radius: 999px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.s-pending { background: #fff1cf; color: #8a5a00; }
+.s-accepted { background: #dfeafb; color: #1f4f8f; }
+.s-preparing { background: #fde3d2; color: #9a4217; }
+.s-ready { background: #dcf3e4; color: #1f6b3f; }
+.s-completed { background: #ece7df; color: #5b4a3f; }
+.s-cancelled { background: var(--danger-bg); color: var(--red-dark); }
+.order-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.order-no { font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0; letter-spacing: .01em; }
+.status-panel.ready { border: 2px solid var(--green); background: #f3fbf6; }
+.status-msg { margin: 16px 0 0; font-weight: 600; text-align: center; }
+.tracker { list-style: none; padding: 0; margin: 4px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+.tracker li { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; position: relative; font-size: .8rem; color: var(--muted); }
+.tracker li::before { content: ''; position: absolute; top: 15px; left: -50%; width: 100%; height: 3px; background: var(--line); z-index: 0; }
+.tracker li:first-child::before { display: none; }
+.tracker li.done::before, .tracker li.current::before { background: var(--terracotta); }
+.tracker .dot { width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 2px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; z-index: 1; }
+.tracker li.done .dot { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
+.tracker li.current .dot { border-color: var(--red); color: var(--red); box-shadow: 0 0 0 4px rgba(181, 56, 42, .15); }
+.tracker li.current b, .tracker li.done b { color: var(--ink); }
+.timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.order-card { display: block; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; border: 1px solid transparent; transition: .15s; }
+.order-card:hover { border-color: var(--terracotta); transform: translateY(-1px); }
+.oc-top, .oc-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.order-card p { margin: 8px 0; color: var(--ink-2); }
+@media (max-width: 560px) { .tracker li { font-size: .68rem; } .tracker .dot { width: 26px; height: 26px; font-size: .75rem; } .tracker li::before { top: 12px; } }

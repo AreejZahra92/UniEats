@@ -27,6 +27,8 @@ exports.myOrders = asyncHandler(async (req, res) => {
   const { page, limit, skip } = paginate(req.query, 10);
   const filter = { student: req.user._id };
   if (req.query.status) filter.status = req.query.status;
+  else if (req.query.active === true) filter.status = { $nin: ['Completed', 'Cancelled'] };
+  else if (req.query.active === false) filter.status = { $in: ['Completed', 'Cancelled'] };
   const [items, total] = await Promise.all([
     Order.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
     Order.countDocuments(filter),
@@ -51,17 +53,21 @@ exports.cancel = asyncHandler(async (req, res) => {
 
 exports.listAll = asyncHandler(async (req, res) => {
   const { page, limit, skip } = paginate(req.query, 20);
-  const { status, date, search } = req.query;
+  const { status, date, search, active } = req.query;
   const filter = {};
   if (status) filter.status = status;
+  else if (active === true) filter.status = { $nin: ['Completed', 'Cancelled'] };
+  else if (active === false) filter.status = { $in: ['Completed', 'Cancelled'] };
   if (date) {
     const start = new Date(new Date(`${date}T00:00:00.000Z`).getTime() - 5 * 3600 * 1000); // PKT midnight
     filter.createdAt = { $gte: start, $lt: new Date(start.getTime() + 86400000) };
   }
   if (search) filter.orderNumber = { $regex: escapeRegex(search), $options: 'i' };
 
+  // In-progress orders are shown soonest-pickup first so staff work in the right order.
+  const sort = active === true ? { pickupTime: 1, createdAt: 1 } : { createdAt: -1 };
   const [items, total] = await Promise.all([
-    Order.find(filter).populate(staffPopulate).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+    Order.find(filter).populate(staffPopulate).sort(sort).skip(skip).limit(limit).lean(),
     Order.countDocuments(filter),
   ]);
   ok(res, { items, pagination: pageMeta(page, limit, total) });
