@@ -1,0 +1,32 @@
+{
+  "name": "unieats-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UniEats REST API - Sukkur IBA University cafeteria ordering system",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.js",
+    "create-admin": "node scripts/createAdmin.js",
+    "smoke-test": "node scripts/smokeTest.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.12",
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0",
+    "zod": "^3.25.76"
+  }
+}
